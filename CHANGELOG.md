@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-08)
+
+- README: link to the live demo at https://ckgiri.github.io/socialcard/. No code changes.
+
 ## 1.0.0 (2026-12-08)
 
 First release.

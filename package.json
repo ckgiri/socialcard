@@ -1,6 +1,6 @@
 {
   "name": "socialcard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Social share images (Open Graph) and meta tags for any site in one command, plus a checker that shows how a link will look on X, Facebook, LinkedIn, Slack and Discord.",
   "keywords": [
     "open-graph",
