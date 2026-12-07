@@ -1,0 +1,34 @@
+name: 🔍 Wrong check result
+description: socialcard check says something a platform does not do, or misses a real problem
+labels: [check]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: The page you checked
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Which platform?
+      options:
+        - X / Twitter
+        - Facebook
+        - LinkedIn
+        - Slack
+        - Discord
+        - Several
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What socialcard said, and what the platform really shows
+      description: A screenshot of the real preview helps.
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Link to the platform's documentation, if there is one

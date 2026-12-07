@@ -1,0 +1,89 @@
+{
+  "name": "socialcard",
+  "version": "1.0.0",
+  "description": "Social share images (Open Graph) and meta tags for any site in one command, plus a checker that shows how a link will look on X, Facebook, LinkedIn, Slack and Discord.",
+  "keywords": [
+    "open-graph",
+    "og-image",
+    "opengraph",
+    "social-card",
+    "social-image",
+    "share-image",
+    "twitter-card",
+    "meta-tags",
+    "seo",
+    "satori",
+    "static-site",
+    "astro",
+    "hugo",
+    "eleventy",
+    "jekyll",
+    "link-preview",
+    "cli"
+  ],
+  "homepage": "https://github.com/ckgiri/socialcard#readme",
+  "bugs": {
+    "url": "https://github.com/ckgiri/socialcard/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/socialcard.git"
+  },
+  "funding": "https://github.com/sponsors/ckgiri",
+  "license": "MIT",
+  "author": "CK Giri",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "socialcard": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "fonts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test",
+    "test:coverage": "npm run build && node --test --experimental-test-coverage --test-coverage-include=\"dist/**\" --test-coverage-lines=95 --test-coverage-branches=85 --test-coverage-functions=95",
+    "check:package": "npm run build && publint --strict && attw --pack . --profile esm-only",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run check:package",
+    "examples": "npm run build && node scripts/examples.mjs",
+    "prepublishOnly": "npm run check"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.64.3"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "publint": "^0.3.25",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

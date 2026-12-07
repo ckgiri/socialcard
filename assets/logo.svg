@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="socialcard">
+  <rect width="96" height="96" rx="22" fill="#4f46e5"/>
+  <rect x="14" y="24" width="68" height="48" rx="8" fill="#ffffff"/>
+  <rect x="14" y="24" width="68" height="20" rx="8" fill="#c7d2fe"/>
+  <rect x="14" y="36" width="68" height="8" fill="#c7d2fe"/>
+  <circle cx="68" cy="34" r="5" fill="#4f46e5"/>
+  <rect x="22" y="51" width="36" height="6" rx="3" fill="#1e1b4b"/>
+  <rect x="22" y="61" width="24" height="4" rx="2" fill="#818cf8"/>
+</svg>
