@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>socialcard: share images and meta tags for any site</title>
+    <meta
+      name="description"
+      content="Share images and meta tags for every page of a static site in one command, plus a checker for how links look on X, Facebook, LinkedIn, Slack and Discord."
+    />
+    <link rel="icon" href="https://raw.githubusercontent.com/ckgiri/socialcard/main/assets/logo.svg" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --fg: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --card: #f8fafc;
+        --accent: #4f46e5;
+        --code: #0f172a;
+        --code-fg: #e2e8f0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1120;
+          --fg: #e2e8f0;
+          --muted: #94a3b8;
+          --line: #1e293b;
+          --card: #111827;
+          --accent: #818cf8;
+          --code: #020617;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 48px 24px 64px;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 48px;
+      }
+      header img {
+        width: 72px;
+        height: 72px;
+      }
+      h1 {
+        font-size: 44px;
+        margin: 12px 0 4px;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: 26px;
+        margin: 56px 0 12px;
+        letter-spacing: -0.01em;
+      }
+      .lead {
+        font-size: 20px;
+        color: var(--muted);
+        margin: 0 auto 24px;
+        max-width: 640px;
+      }
+      .links a {
+        display: inline-block;
+        margin: 4px 6px;
+        padding: 8px 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--fg);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .links a.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      pre {
+        background: var(--code);
+        color: var(--code-fg);
+        padding: 16px 20px;
+        border-radius: 12px;
+        overflow-x: auto;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      p code,
+      li code,
+      td code {
+        background: var(--card);
+        border: 1px solid var(--line);
+        padding: 1px 6px;
+        border-radius: 6px;
+        font-size: 0.9em;
+      }
+      .toggle {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 3px;
+        margin-bottom: 20px;
+      }
+      .toggle button {
+        border: 0;
+        background: none;
+        color: var(--muted);
+        font: inherit;
+        font-weight: 600;
+        padding: 6px 16px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .toggle button[aria-pressed='true'] {
+        background: var(--accent);
+        color: #fff;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 24px;
+      }
+      figure {
+        margin: 0;
+      }
+      figure img {
+        width: 100%;
+        aspect-ratio: 1200 / 630;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        display: block;
+      }
+      figcaption {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      figcaption code {
+        color: var(--fg);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      footer {
+        margin-top: 64px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      footer a {
+        color: var(--muted);
+      }
+    </style>
+    <meta property="og:title" content="socialcard: share images and meta tags for any site" />
+    <meta
+      property="og:description"
+      content="Share images and meta tags for every page of a static site in one command, plus a checker for how links look on X, Facebook, LinkedIn, Slack and Discord."
+    />
+    <meta property="og:site_name" content="socialcard" />
+    <meta property="og:url" content="https://ckgiri.github.io/socialcard/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://ckgiri.github.io/socialcard/og/index.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="socialcard: share images and meta tags for any site" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="https://raw.githubusercontent.com/ckgiri/socialcard/main/assets/logo.svg" alt="" />
+        <h1>socialcard</h1>
+        <p class="lead">
+          Share images and meta tags for every page of your site, in one command. Plus a checker that shows how your
+          links look on X, Facebook, LinkedIn, Slack and Discord.
+        </p>
+        <p class="links">
+          <a class="primary" href="https://github.com/ckgiri/socialcard#readme">Get started</a>
+          <a href="https://github.com/ckgiri/socialcard">GitHub</a>
+          <a href="https://www.npmjs.com/package/socialcard">npm</a>
+        </p>
+      </header>
+
+      <pre><code>npx socialcard build dist --base-url https://example.com</code></pre>
+      <p>
+        Works with any static site: Astro, Hugo, Eleventy, Jekyll, plain HTML. socialcard reads each page's title and
+        description, renders an image, and adds <code>og:image</code>, <code>og:title</code>,
+        <code>og:description</code> and <code>twitter:card</code> where they are missing. Run it again and it skips
+        pages that already have an image.
+      </p>
+
+      <h2>Templates</h2>
+      <p>Five layouts, each in light and dark. Pick one with <code>--template</code> and <code>--theme</code>.</p>
+      <div class="toggle" role="group" aria-label="Theme">
+        <button type="button" data-theme="light" aria-pressed="true">Light</button>
+        <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img data-template="blog" src="examples/blog-light.png" alt="Blog template" loading="lazy" />
+          <figcaption><code>blog</code> (default): articles and posts</figcaption>
+        </figure>
+        <figure>
+          <img data-template="docs" src="examples/docs-light.png" alt="Docs template" loading="lazy" />
+          <figcaption><code>docs</code>: documentation pages</figcaption>
+        </figure>
+        <figure>
+          <img data-template="product" src="examples/product-light.png" alt="Product template" loading="lazy" />
+          <figcaption><code>product</code>: landing and product pages</figcaption>
+        </figure>
+        <figure>
+          <img data-template="minimal" src="examples/minimal-light.png" alt="Minimal template" loading="lazy" />
+          <figcaption><code>minimal</code>: just the title</figcaption>
+        </figure>
+        <figure>
+          <img data-template="github" src="examples/github-light.png" alt="GitHub template" loading="lazy" />
+          <figcaption><code>github</code>: repository cards</figcaption>
+        </figure>
+      </div>
+      <p>
+        Change the colors with <code>--accent</code>, <code>--background</code> and <code>--foreground</code>, add your
+        logo with <code>--logo</code>, or write your own template.
+      </p>
+
+      <h2>Check how a link will look</h2>
+      <pre><code>npx socialcard check https://example.com/blog/post</code></pre>
+      <p>
+        Shows what each platform will display, and what is broken: a missing or relative <code>og:image</code>, an image
+        that doesn't load, the wrong size or aspect ratio, a file that is too large, or a title that will be cut off. It
+        exits with an error, so it also works in CI. Point it at a local file to check before you deploy.
+      </p>
+
+      <h2>Commands</h2>
+      <table>
+        <tr>
+          <th>Command</th>
+          <th>What it does</th>
+        </tr>
+        <tr>
+          <td><code>socialcard build &lt;dir&gt; --base-url &lt;url&gt;</code></td>
+          <td>Make an image for every page and add the meta tags</td>
+        </tr>
+        <tr>
+          <td><code>socialcard check &lt;url|file&gt;</code></td>
+          <td>Preview a link on each platform and list problems</td>
+        </tr>
+        <tr>
+          <td><code>socialcard render --title "…" -o card.png</code></td>
+          <td>Make one image</td>
+        </tr>
+      </table>
+
+      <h2>From code</h2>
+      <pre><code>import { renderCard } from 'socialcard';
+
+const png = await renderCard({
+  title: 'How we cut our build times in half',
+  siteName: 'Acme Engineering',
+  template: 'blog',
+  theme: 'dark',
+});</code></pre>
+
+      <footer>
+        This page's own share image was made with socialcard. MIT licensed ·
+        <a href="https://github.com/sponsors/ckgiri">Sponsor</a>
+      </footer>
+    </main>
+    <script>
+      for (const button of document.querySelectorAll('[data-theme]')) {
+        button.addEventListener('click', () => {
+          const theme = button.dataset.theme;
+          for (const b of document.querySelectorAll('[data-theme]'))
+            b.setAttribute('aria-pressed', String(b === button));
+          for (const img of document.querySelectorAll('[data-template]')) {
+            img.src = `examples/${img.dataset.template}-${theme}.png`;
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

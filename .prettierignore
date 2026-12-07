@@ -5,3 +5,5 @@ package-lock.json
 CHANGELOG.md
 fonts/
 assets/examples/
+docs/examples/
+docs/og/

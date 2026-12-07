@@ -41,3 +41,7 @@ Tests live in `test/` and run against the built `dist/`. They never use the netw
 
 1. Update the version in `package.json` and add a section to `CHANGELOG.md`.
 2. Commit, then push a tag such as `v1.0.1`. The release workflow publishes to npm and creates the GitHub release.
+
+## Demo page
+
+`docs/` is the GitHub Pages site (https://ckgiri.github.io/socialcard/). After changing a template, run `npm run docs` to render the gallery and refresh the page's own share image.

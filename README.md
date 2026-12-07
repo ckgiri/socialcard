@@ -19,7 +19,7 @@ and shows you how a link will look on X, Facebook, LinkedIn, Slack and Discord.
 
 **any static site** · **5 templates** · **meta tags** · **link preview checker** · **works offline** · **no React** · **CLI + API**
 
-[Quick start](#-quick-start) · [Templates](#-templates) · [build](#-build-every-page-of-a-site) · [check](#-check-how-a-link-will-look) · [render](#%EF%B8%8F-render-one-image) · [API](#-api) · [Recipes](#-recipes) · [FAQ](#-faq)
+[Live demo](https://ckgiri.github.io/socialcard/) · [Quick start](#-quick-start) · [Templates](#-templates) · [build](#-build-every-page-of-a-site) · [check](#-check-how-a-link-will-look) · [render](#%EF%B8%8F-render-one-image) · [API](#-api) · [Recipes](#-recipes) · [FAQ](#-faq)
 
 ⭐ **Star this repo** if it helps &nbsp;·&nbsp; 🐛 **[Report a problem](https://github.com/ckgiri/socialcard/issues/new/choose)** &nbsp;·&nbsp; 💖 **[Sponsor](https://github.com/sponsors/ckgiri)**
 

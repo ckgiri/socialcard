@@ -67,7 +67,8 @@
     "check:package": "npm run build && publint --strict && attw --pack . --profile esm-only",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run check:package",
     "examples": "npm run build && node scripts/examples.mjs",
-    "prepublishOnly": "npm run check"
+    "prepublishOnly": "npm run check",
+    "docs": "npm run build && node scripts/docs.mjs && node dist/cli.js build docs --base-url https://ckgiri.github.io/socialcard --template product --site-name socialcard --logo assets/logo.svg --exclude \"examples/**\""
   },
   "publishConfig": {
     "access": "public"
