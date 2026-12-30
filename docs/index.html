@@ -3,11 +3,30 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>socialcard: share images and meta tags for any site</title>
+    <title>Open Graph image generator for static sites | socialcard</title>
     <meta
       name="description"
       content="Share images and meta tags for every page of a static site in one command, plus a checker for how links look on X, Facebook, LinkedIn, Slack and Discord."
     />
+    <link rel="canonical" href="https://ckgiri.github.io/socialcard/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Open Graph image generator for static sites | socialcard" />
+    <meta
+      property="og:description"
+      content="Share images and meta tags for every page of a static site in one command, plus a checker for how links look on X, Facebook, LinkedIn, Slack and Discord."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "socialcard",
+        "description": "Share images and meta tags for every page of a static site in one command, plus a checker for how links look on X, Facebook, LinkedIn, Slack and Discord.",
+        "url": "https://ckgiri.github.io/socialcard/",
+        "codeRepository": "https://github.com/ckgiri/socialcard",
+        "programmingLanguage": "JavaScript",
+        "author": { "@type": "Person", "name": "CK Giri", "url": "https://ckgiri.com" }
+      }
+    </script>
     <link rel="icon" href="https://raw.githubusercontent.com/ckgiri/socialcard/main/assets/logo.svg" />
     <style>
       :root {
@@ -176,11 +195,6 @@
         color: var(--muted);
       }
     </style>
-    <meta property="og:title" content="socialcard: share images and meta tags for any site" />
-    <meta
-      property="og:description"
-      content="Share images and meta tags for every page of a static site in one command, plus a checker for how links look on X, Facebook, LinkedIn, Slack and Discord."
-    />
     <meta property="og:site_name" content="socialcard" />
     <meta property="og:url" content="https://ckgiri.github.io/socialcard/" />
     <meta name="twitter:card" content="summary_large_image" />
